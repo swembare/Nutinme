@@ -36,11 +36,9 @@ export default function CreateListingPage() {
     getCategories().then(setCategories).catch(console.error);
   }, []);
 
-  useEffect(() => {
-    if (!authLoading && !profile) {
-      signInWithGoogle();
-    }
-  }, [authLoading, profile]);
+  // Removed: auto-calling signInWithGoogle() in a useEffect.
+  // Browsers block popups that aren't triggered by a user gesture,
+  // and the manual "Sign in with Google" button below already handles this.
 
   function handleImageAdd(e: React.ChangeEvent<HTMLInputElement>) {
     const files = Array.from(e.target.files || []);

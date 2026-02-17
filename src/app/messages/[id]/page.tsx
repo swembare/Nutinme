@@ -78,12 +78,13 @@ export default function ConversationPage() {
 
     setSending(true);
     try {
-      const msg = await sendMessage(
+      await sendMessage(
         conversationId,
         profile.id,
         newMessage.trim()
       );
-      setMessages((prev) => [...prev, msg]);
+      // Don't append locally -- the realtime subscription on line 46
+      // will pick up the INSERT and add it to state, avoiding duplicates.
       setNewMessage("");
     } catch (err) {
       console.error("Failed to send message:", err);
